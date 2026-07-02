@@ -47,17 +47,23 @@ const funds = [
   ['ABM', '$2,185.25', '$3,890.00', '$1,704.75'],
 ];
 
+const fundOptions = ['All Funds', ...funds.map(([name]) => name)];
+
 const ledgerRows = [
-  ['5/1/2024', 'Offering', '$250.00', '—', '$2,101.75', 'Q2'],
-  ['5/2/2024', 'Check #1021 - Supplies', '—', '$89.45', '$2,012.30', 'Q2'],
-  ['5/5/2024', 'Offering', '$175.00', '—', '$2,187.30', 'Q2'],
-  ['5/6/2024', 'Books', '—', '$42.50', '$2,144.80', 'Q2'],
-  ['5/12/2024', 'Offering', '$200.00', '—', '$2,344.80', 'Q2'],
-  ['5/15/2024', 'Check #1022 - Snacks', '—', '$56.25', '$2,288.55', 'Q2'],
-  ['5/19/2024', 'Special Offering', '$120.00', '—', '$2,408.55', 'Q2'],
-  ['5/20/2024', 'Deposit', '—', '—', '$2,408.55', 'Q2'],
-  ['5/26/2024', 'Offering', '$180.00', '—', '$2,588.55', 'Q2'],
-  ['5/31/2024', 'Deposit', '—', '—', '$2,588.55', 'Q2'],
+  { date: '5/1/2024', fund: 'Sunday School', source: 'Offering', received: '$250.00', disbursed: '—', balance: '$2,101.75', qtr: 'Q2' },
+  { date: '5/2/2024', fund: 'Sunday School', source: 'Check #1021 - Supplies', received: '—', disbursed: '$89.45', balance: '$2,012.30', qtr: 'Q2' },
+  { date: '5/5/2024', fund: 'WMB', source: 'Mission Offering', received: '$425.00', disbursed: '—', balance: '$3,824.18', qtr: 'Q2' },
+  { date: '5/6/2024', fund: 'Sunday School', source: 'Books', received: '—', disbursed: '$42.50', balance: '$2,144.80', qtr: 'Q2' },
+  { date: '5/8/2024', fund: 'BTI', source: 'Class Materials', received: '—', disbursed: '$118.00', balance: '$1,118.50', qtr: 'Q2' },
+  { date: '5/12/2024', fund: 'Sunday School', source: 'Offering', received: '$200.00', disbursed: '—', balance: '$2,344.80', qtr: 'Q2' },
+  { date: '5/15/2024', fund: 'Sunday School', source: 'Check #1022 - Snacks', received: '—', disbursed: '$56.25', balance: '$2,288.55', qtr: 'Q2' },
+  { date: '5/16/2024', fund: 'CPMA', source: 'Prayer Ministry Gift', received: '$315.00', disbursed: '—', balance: '$1,942.34', qtr: 'Q2' },
+  { date: '5/19/2024', fund: 'Sunday School', source: 'Special Offering', received: '$120.00', disbursed: '—', balance: '$2,408.55', qtr: 'Q2' },
+  { date: '5/20/2024', fund: 'Sunday School', source: 'Deposit', received: '—', disbursed: '—', balance: '$2,408.55', qtr: 'Q2' },
+  { date: '5/22/2024', fund: 'VLB', source: 'Youth Service', received: '$180.00', disbursed: '—', balance: '$1,036.22', qtr: 'Q2' },
+  { date: '5/26/2024', fund: 'Sunday School', source: 'Offering', received: '$180.00', disbursed: '—', balance: '$2,588.55', qtr: 'Q2' },
+  { date: '5/29/2024', fund: 'ABM', source: 'Brotherhood Breakfast', received: '$390.00', disbursed: '$85.25', balance: '$2,185.25', qtr: 'Q2' },
+  { date: '5/31/2024', fund: 'Sunday School', source: 'Deposit', received: '—', disbursed: '—', balance: '$2,588.55', qtr: 'Q2' },
 ];
 
 const importRows = ledgerRows.slice(0, 8).map((row, index) => ({
@@ -125,18 +131,19 @@ function StatCard({ label, value, tone, icon: Icon }) {
   );
 }
 
-function LedgerTable({ rows = ledgerRows, confidence = false }) {
+function LedgerTable({ rows = ledgerRows, confidence = false, showFund = false }) {
   return (
     <div className="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Month/Date</th>
+            {showFund && <th>Partition</th>}
             <th>Source or Name</th>
             <th>Funds Received</th>
             <th>Funds Disbursed</th>
             <th>Fund Balance</th>
-            <th>Quarter</th>
+            <th>QTR</th>
             {confidence && <th>Confidence</th>}
           </tr>
         </thead>
@@ -145,13 +152,14 @@ function LedgerTable({ rows = ledgerRows, confidence = false }) {
             const row = Array.isArray(item) ? item : item.row;
             const status = item.confidence;
             return (
-              <tr key={`${row[0]}-${row[1]}-${index}`}>
-                <td>{row[0]}</td>
-                <td>{row[1]}</td>
-                <td className="received">{row[2]}</td>
-                <td className="disbursed">{row[3]}</td>
-                <td>{row[4]}</td>
-                <td className={status === 'Review' && index === 5 ? 'needs-review-cell' : ''}>{row[5]}</td>
+              <tr key={`${row.date}-${row.fund}-${row.source}-${index}`}>
+                <td>{row.date}</td>
+                {showFund && <td className="fund-partition">{row.fund}</td>}
+                <td>{row.source}</td>
+                <td className="received">{row.received}</td>
+                <td className="disbursed">{row.disbursed}</td>
+                <td>{row.balance}</td>
+                <td className={status === 'Review' && index === 5 ? 'needs-review-cell' : ''}>{row.qtr}</td>
                 {confidence && (
                   <td>
                     <span className={`confidence ${status === 'High' ? 'high' : 'review'}`}>
@@ -217,15 +225,31 @@ function AssistantCard() {
 }
 
 function Dashboard({ onNavigate, onNewTransaction }) {
+  const [selectedFund, setSelectedFund] = useState('All Funds');
+  const visibleRows = selectedFund === 'All Funds'
+    ? ledgerRows
+    : ledgerRows.filter((row) => row.fund === selectedFund);
+  const activeFund = funds.find(([name]) => name === selectedFund);
+  const isGlobalView = selectedFund === 'All Funds';
+  const balance = isGlobalView ? '$12,458.24' : activeFund?.[1] ?? '$0.00';
+  const received = isGlobalView ? '$20,840.00' : activeFund?.[2] ?? '$0.00';
+  const disbursed = isGlobalView ? '$8,381.76' : activeFund?.[3] ?? '$0.00';
+
   return (
     <section className="screen dashboard" id="dashboard" aria-labelledby="dashboard-title">
       <div className="page-heading">
         <div>
-          <h1 id="dashboard-title">Sunday School</h1>
-          <p>Review balances, post activity, and keep ministry funds accurate.</p>
+          <h1 id="dashboard-title">{selectedFund === 'All Funds' ? 'Global Sources' : selectedFund}</h1>
+          <p>{selectedFund === 'All Funds' ? 'Review every partition in one ledger, then filter down by fund.' : 'Review balances, post activity, and keep ministry funds accurate.'}</p>
         </div>
         <div className="heading-actions">
-          <button className="select-button" type="button">Sunday School <ChevronDown size={16} /></button>
+          <label className="fund-select" htmlFor="fund-view-select">
+            <span className="sr-only">Select fund view</span>
+            <select id="fund-view-select" value={selectedFund} onChange={(event) => setSelectedFund(event.target.value)}>
+              {fundOptions.map((fund) => <option key={fund}>{fund}</option>)}
+            </select>
+            <ChevronDown size={16} />
+          </label>
           <button className="secondary-button" type="button" onClick={() => onNavigate('imports')}><Upload size={18} /> Import</button>
           <button className="primary-button" type="button" onClick={onNewTransaction}><Plus size={20} /> New Transaction</button>
         </div>
@@ -233,9 +257,9 @@ function Dashboard({ onNavigate, onNewTransaction }) {
       <div className="dashboard-grid">
         <main className="main-column">
           <div className="stats-grid">
-            <StatCard label="Fund Balance" value="$2,351.75" tone="blue" icon={WalletCards} />
-            <StatCard label="Funds Received" value="$4,125.00" tone="green" icon={ArrowDownToLine} />
-            <StatCard label="Funds Disbursed" value="$1,773.25" tone="red" icon={ArrowUpToLine} />
+            <StatCard label={isGlobalView ? 'Global Balance' : 'Fund Balance'} value={balance} tone="blue" icon={WalletCards} />
+            <StatCard label="Funds Received" value={received} tone="green" icon={ArrowDownToLine} />
+            <StatCard label="Funds Disbursed" value={disbursed} tone="red" icon={ArrowUpToLine} />
           </div>
           <div className="toolbar">
             <button type="button"><CalendarDays size={17} /> This Month <ChevronDown size={15} /></button>
@@ -246,7 +270,7 @@ function Dashboard({ onNavigate, onNewTransaction }) {
               <Search size={18} />
             </label>
           </div>
-          <LedgerTable />
+          <LedgerTable rows={visibleRows} showFund={isGlobalView} />
           <Pagination />
         </main>
         <AssistantCard />
@@ -387,7 +411,7 @@ function QuickEntry() {
           <p className="entry-options">Type your entry, speak to AI, or paste details.</p>
           <div className="live-preview">
             <div><strong>Live Preview <span className="dot green" /></strong><p>This is how your entry will appear in the ledger.</p></div>
-            <LedgerTable rows={[[ '—', '—', '$0.00', '$0.00', '$2,351.75', '—' ]]} />
+            <LedgerTable rows={[{ date: '—', fund: 'Sunday School', source: '—', received: '$0.00', disbursed: '$0.00', balance: '$2,351.75', qtr: '—' }]} />
           </div>
         </main>
         <aside className="tips-panel">
