@@ -255,7 +255,19 @@ h3 { font-size: 16px; }
 
 .page-heading p { margin-bottom: 0; font-size: 17px; }
 
-.heading-actions { flex-wrap: wrap; justify-content: flex-end; gap: 14px; }
+.heading-actions {
+  display: grid;
+  grid-template-columns: minmax(210px, 250px) max-content max-content;
+  align-items: center;
+  justify-content: end;
+  gap: 14px;
+}
+
+.heading-actions .select-button,
+.heading-actions .secondary-button,
+.heading-actions .primary-button {
+  width: auto;
+}
 
 .dashboard-grid, .import-layout, .quick-layout {
   display: grid;
@@ -626,7 +638,7 @@ textarea { min-height: 100px; resize: vertical; }
   .side-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .screen { padding: 32px 20px 56px; }
   .page-heading { flex-direction: column; }
-  .heading-actions { justify-content: flex-start; }
+  .heading-actions { grid-template-columns: repeat(3, max-content); justify-content: flex-start; }
   .stats-grid, .import-methods, .quick-card, .live-preview { grid-template-columns: 1fr; }
   .fund-grid, .report-layout { grid-template-columns: 1fr; }
   .voice-card { border-left: 0; border-top: 1px solid var(--line); padding-top: 28px; }
@@ -639,6 +651,10 @@ textarea { min-height: 100px; resize: vertical; }
   .brand-mark { width: 34px; height: 34px; }
   .side-nav { grid-template-columns: 1fr; }
   .primary-button, .secondary-button, .select-button { width: 100%; }
+  .heading-actions { grid-template-columns: 1fr; }
+  .heading-actions .select-button,
+  .heading-actions .secondary-button,
+  .heading-actions .primary-button { width: 100%; }
   .toolbar { align-items: stretch; flex-direction: column; }
   .search-box { width: 100%; margin-left: 0; }
   .pagination { flex-wrap: wrap; }
