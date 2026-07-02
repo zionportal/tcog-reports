@@ -32,6 +32,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: hidden;
   background:
     radial-gradient(circle at 20% 8%, rgba(22, 71, 184, 0.09), transparent 32%),
     radial-gradient(circle at 88% 16%, rgba(106, 45, 187, 0.08), transparent 30%),
@@ -301,7 +302,7 @@ h3 { font-size: 16px; }
 
 .dashboard-grid, .import-layout, .quick-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 330px);
   gap: 34px;
   align-items: start;
 }
@@ -359,14 +360,14 @@ h3 { font-size: 16px; }
 
 .table-wrap {
   width: 100%;
-  overflow-x: auto;
+  overflow: hidden;
   background: white;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
 
-table { width: 100%; border-collapse: collapse; min-width: 860px; }
-th, td { padding: 16px 22px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 th { background: linear-gradient(180deg, #fbfcff, #f0f3f8); color: var(--ink); font-size: 14px; font-weight: 800; }
 td { font-size: 15px; }
 tr:last-child td { border-bottom: 0; }
@@ -660,6 +661,11 @@ textarea { min-height: 100px; resize: vertical; }
   .feature-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 1180px) {
+  th, td { padding: 13px 12px; font-size: 14px; }
+  th { font-size: 13px; }
+}
+
 @media (max-width: 980px) {
   .topbar { padding: 0 20px; }
   .mobile-menu { display: inline-flex; }
@@ -689,6 +695,8 @@ textarea { min-height: 100px; resize: vertical; }
   .heading-actions .primary-button { width: 100%; }
   .toolbar { align-items: stretch; flex-direction: column; }
   .search-box { width: 100%; margin-left: 0; }
+  table { table-layout: auto; }
+  th, td { white-space: normal; }
   .pagination { flex-wrap: wrap; }
   .pagination span { flex-basis: 100%; margin: 8px 0 0; }
   .feature-row { grid-template-columns: 1fr; }
