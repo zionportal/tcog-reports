@@ -149,7 +149,7 @@ function LedgerTable({ rows = ledgerRows, confidence = false, showFund = false }
         </thead>
         <tbody>
           {rows.map((item, index) => {
-            const row = Array.isArray(item) ? item : item.row;
+            const row = item.row ?? item;
             const status = item.confidence;
             return (
               <tr key={`${row.date}-${row.fund}-${row.source}-${index}`}>
