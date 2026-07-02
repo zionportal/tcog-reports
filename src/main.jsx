@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowDownToLine,
-  ArrowLeftRight,
   ArrowUpToLine,
   BarChart3,
   Bot,
@@ -21,7 +20,6 @@ import {
   Home,
   Menu,
   Mic,
-  PenLine,
   Plus,
   Search,
   Settings,
@@ -36,11 +34,7 @@ import './styles.css';
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: Home },
   { id: 'funds', label: 'Funds / Accounts', icon: WalletCards },
-  { id: 'transactions', label: 'Transactions', icon: ArrowLeftRight },
-  { id: 'quick-entry', label: 'Quick Entry', icon: PenLine },
   { id: 'reports', label: 'Reports', icon: BarChart3 },
-  { id: 'imports', label: 'Imports', icon: CloudUpload },
-  { id: 'assistant', label: 'AI Assistant', icon: Sparkles },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
