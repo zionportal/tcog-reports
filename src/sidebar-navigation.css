@@ -1,0 +1,7 @@
+/* Keep the portal sidebar focused on the current core workflows. */
+.side-nav button:nth-child(3),
+.side-nav button:nth-child(4),
+.side-nav button:nth-child(6),
+.side-nav button:nth-child(7) {
+  display: none !important;
+}
