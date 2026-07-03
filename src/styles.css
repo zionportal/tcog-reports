@@ -519,7 +519,8 @@ textarea { min-height: 100px; resize: vertical; }
 .segmented button { min-height: 46px; border: 1px solid var(--line); background: white; color: #d7123b; font-weight: 800; cursor: pointer; }
 .segmented button:first-of-type { border-radius: 8px 0 0 8px; color: var(--green); }
 .segmented button:last-of-type { border-radius: 0 8px 8px 0; }
-.segmented .selected { background: rgba(21, 143, 84, 0.08); border-color: rgba(21, 143, 84, 0.55); }
+.segmented .received-choice.selected { background: rgba(21, 143, 84, 0.08); border-color: rgba(21, 143, 84, 0.55); }
+.segmented .disbursed-choice.selected { background: rgba(215, 18, 59, 0.08); border-color: rgba(215, 18, 59, 0.45); }
 .form-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 10px; }
 
 .import-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }

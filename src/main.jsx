@@ -299,6 +299,8 @@ function Feature({ icon: Icon, title, text }) {
 }
 
 function TransactionModal({ onClose }) {
+  const [entryType, setEntryType] = useState('received');
+
   return (
     <div className="modal-overlay" role="presentation">
       <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="new-transaction-title">
@@ -309,11 +311,25 @@ function TransactionModal({ onClose }) {
           <form className="transaction-form" onSubmit={(event) => event.preventDefault()}>
             <label>Month/Date<input type="text" defaultValue="05/20/2024" /></label>
             <label>Fund / Account<select defaultValue="Sunday School"><option>Sunday School</option><option>WMB</option><option>BTI</option></select></label>
-            <label className="span-2">Source or Name<span className="ai-input"><input type="text" defaultValue="Deposit" /><button type="button"><Sparkles size={16} /> Fill with AI</button></span></label>
+            <label className="span-2">Source or Name<input type="text" defaultValue="Deposit" /></label>
             <fieldset className="span-2 segmented">
               <legend>Entry Type</legend>
-              <button className="selected" type="button"><ArrowDownToLine size={17} /> Funds Received</button>
-              <button type="button"><ArrowUpToLine size={17} /> Funds Disbursed</button>
+              <button
+                aria-pressed={entryType === 'received'}
+                className={entryType === 'received' ? 'selected received-choice' : 'received-choice'}
+                onClick={() => setEntryType('received')}
+                type="button"
+              >
+                <ArrowDownToLine size={17} /> Funds Received
+              </button>
+              <button
+                aria-pressed={entryType === 'disbursed'}
+                className={entryType === 'disbursed' ? 'selected disbursed-choice' : 'disbursed-choice'}
+                onClick={() => setEntryType('disbursed')}
+                type="button"
+              >
+                <ArrowUpToLine size={17} /> Funds Disbursed
+              </button>
             </fieldset>
             <label>Amount<input type="text" defaultValue="$ 180.00" /></label>
             <label>Quarter<select defaultValue="Q2"><option value="Q2">Q2 (Apr - Jun)</option><option>Q3 (Jul - Sep)</option></select></label>
